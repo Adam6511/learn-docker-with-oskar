@@ -1,0 +1,22 @@
+övning 1
+
+server har inte port mappning eftersom den behöver bara nås inifrån docker nätverket men klienter har portmappning för at tde ska kunna nå utifrån docker nätverket
+
+övning 2
+
+1. index.html skickar meddelandet från webbläsaren genom att anropa ws.send().
+2. default.conf styr Nginx med blocket location /ws, som fångar upp WebSocket-trafiken från webbläsaren och skickar den vidare till servern inuti 
+   Docker-nätverket.
+3. server.js tar emot meddelandet i ws.on('message') och loopar igenom alla anslutna klienter för att skicka ut det till samtliga.
+
+övning 3
+1. docker filen kopierar indexen html från datorn till containern
+
+övning 4
+docker compose översätter chattserver till containerns IP-adress via intern DNS, så du ska inte ange IP-adressen manuellt.
+
+övning 5
+
+när man stoppar chattserver så stängs alla deras processer och anslutningar
+
+Sidan behöver upptäcka att anslutningen bröts och automatiskt försöka ansluta igen när servern är igång.

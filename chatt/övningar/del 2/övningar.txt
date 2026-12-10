@@ -1,0 +1,12 @@
+övning 6
+Båda flikarna visade samma webbsida från containern, och ändringen syntes först efter --build eftersom den nya filen då byggdes in i Docker-imagen.
+
+övning 7
+Båda versionerna kan köras samtidigt eftersom de körs i separata containrar på olika värdportar.
+Utan --network chatt_default hamnar containern på standardnätverket och kan inte hitta chattservern via dess containernamn
+
+övning 8
+Varje klient behöver en egen port på datorn för att undvika portkonflikt, men kan alla lyssna på port 80 eftersom varje container har sin egen isolerade nätverksmiljö.
+Filerna att ändra är server/server.js (serverns lyssningsport från 3000 till 4000) och klient/default.conf
+Nginx försöker ansluta till servern på gamla porten 3000, så chattanslutningen misslyckas; i docker logs chatt-klient1-1 ser du vanligtvis connect() failed (111: Connection refused) när /ws efterfrågas.
+

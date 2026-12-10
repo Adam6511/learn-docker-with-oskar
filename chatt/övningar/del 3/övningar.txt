@@ -1,0 +1,18 @@
+övning 10
+lägger filen i imagen när den byggs, medan en volym visar containern en fil eller mapp från datorn.
+Volym passar för utveckling eftersom ändringar syns utan rebuild passar för leverans eftersom filen följer med imagen.
+
+övning 11
+Det är praktiskt med ett fast nätverksnamn eftersom du kan använda samma namn i kommandon som docker network inspect, oavsett vilket projektnamn Compose använder
+
+övning 12
+En container kan slå upp klient1 om den är ansluten till samma Docker-nätverk, medan en container på ett annat nätverk inte kan det.
+
+övning 13
+Det är bra att servern inte publiceras eftersom bara containrar på Docker-nätverket behöver nå den, vilket undviker onödig åtkomst via datorns nätverksportar
+
+övning 14
+Den andra enheten gick inte in i Docker-nätverket; trafiken gick från enheten till datorns publicerade port och vidare till containern via Docker.
+
+övning 15
+Användning är resurserna containern faktiskt förbrukar, gränsen är maxnivån den tillåts nå, och gränser hindrar den från att ta resurser från andra program.

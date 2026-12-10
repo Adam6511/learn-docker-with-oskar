@@ -1,11 +1,33 @@
 services:
   chattserver:
+    mem_limit: 64m
+    cpus: "0.5"
+    ports:
+    - "3000:3000"
     build: ./server
+    networks:
+      - chatt-nat
   klient1:
     build: ./klient
+    volumes:
+      - ./klient:/usr/share/nginx/html:ro
     ports:
       - "8081:80"
+    networks:
+      - chatt-nat
   klient2:
     build: ./klient
     ports:
       - "8082:80"
+    networks:
+      - chatt-nat
+  klient3:
+    build: ./klient
+    ports:
+      - "8083:80"
+    networks:
+      - chatt-nat
+
+networks:
+  chatt-nat:
+    name: chatt-nat
