@@ -1,18 +1,25 @@
-övning 10
-lägger filen i imagen när den byggs, medan en volym visar containern en fil eller mapp från datorn.
-Volym passar för utveckling eftersom ändringar syns utan rebuild passar för leverans eftersom filen följer med imagen.
+Övning 10
 
-övning 11
-Det är praktiskt med ett fast nätverksnamn eftersom du kan använda samma namn i kommandon som docker network inspect, oavsett vilket projektnamn Compose använder
+En fil som läggs till i imagen följer med när den byggs. En volym gör istället att containern kan komma åt filer eller mappar från datorn. Volymer är snabba vid utveckling eftersom ändringar syns direkt utan att man behöver bygga om imagen. Att lägga filen i imagen passar bättre när man ska leverera eftersom den då följer med från början.
 
-övning 12
-En container kan slå upp klient1 om den är ansluten till samma Docker-nätverk, medan en container på ett annat nätverk inte kan det.
+Övning 11
 
-övning 13
-Det är bra att servern inte publiceras eftersom bara containrar på Docker-nätverket behöver nå den, vilket undviker onödig åtkomst via datorns nätverksportar
+Det är praktiskt att ha ett fast nätverksnamn eftersom man då kan använda samma namn i kommandon, till exempel docker network inspect, även om Compose använder olika projektnamn.
 
-övning 14
-Den andra enheten gick inte in i Docker-nätverket; trafiken gick från enheten till datorns publicerade port och vidare till containern via Docker.
+Övning 12
 
-övning 15
-Användning är resurserna containern faktiskt förbrukar, gränsen är maxnivån den tillåts nå, och gränser hindrar den från att ta resurser från andra program.
+En container kan hitta klient1 om båda är anslutna till samma Docker-nätverk. Om containern istället ligger på ett annat nätverk kan den inte hitta den.
+
+Övning 13
+
+Det är bra att servern inte har en publicerad port eftersom det bara är andra containrar på Docker-nätverket som behöver komma åt den. På så sätt slipper man öppna upp onödig åtkomst via datorns nätverksportar.
+
+Övning 14
+
+Den andra enheten var inte ansluten till Docker-nätverket. Istället gick trafiken från enheten till datorns publicerade port och sedan vidare till containern genom Docker.
+
+Övning 15
+
+Användning visar hur mycket resurser containern faktiskt använder, medan gränsen visar hur mycket den maximalt får använda. Gränserna är bra eftersom de hindrar en container från att ta för mycket resurser från andra program.
+
+

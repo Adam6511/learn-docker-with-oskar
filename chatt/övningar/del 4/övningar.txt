@@ -1,3 +1,3 @@
 övning 17
 
-jag väntar två sekunder för att ge servern tid att starta, annars skulle upprepade försök belasta den och skapa onödig trafik medan den är nere.
+jag väntar två sekunder för att ge servern tid att starta, annars skulle upprepade försök ge för mycket jobb och den kan skapa onödig trafik medan den är nere.
